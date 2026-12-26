@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The rising sun of SunMark in lib/ui.dart, inside the safe zone of adaptive icons -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="18" android:translateY="16" android:scaleX="2.25" android:scaleY="2.25">
+        <path android:pathData="M10.4,20.5a5.6,5.6 0,0 1,11.2 0z" android:fillColor="#FFFFFF" />
+        <path android:pathData="M7.46,19.47L4.68,19.14M9.92,14.42L7.94,12.44M16,11.9L16,9.1M22.08,14.42L24.06,12.44M24.54,19.47L27.32,19.14"
+            android:strokeColor="#FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" />
+        <path android:pathData="M6,24.6L26,24.6" android:strokeColor="#FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" />
+    </group>
+</vector>

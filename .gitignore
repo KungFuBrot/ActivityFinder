@@ -1,0 +1,5 @@
+# Collected data: made anew every day by the workflow, never committed
+/public/data/
+/build/
+__pycache__/
+*.pyc
