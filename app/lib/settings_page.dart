@@ -7,7 +7,7 @@ import 'texts.dart';
 import 'ui.dart';
 
 /// Must match `version` in pubspec.yaml; a test checks that.
-const appVersion = '1.1.0';
+const appVersion = '1.1.1';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key, required this.services});
