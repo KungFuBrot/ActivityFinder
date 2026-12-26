@@ -18,6 +18,7 @@ import 'spots.dart';
 import 'weather.dart';
 
 const repoUrl = 'https://github.com/KungFuBrot/ActivityFinder';
+const appSite = 'https://kungfubrot.github.io/ActivityFinder/';
 const streamingSite = 'https://kungfubrot.github.io/Streaming/';
 
 /// Another address for trying things out: `--dart-define=DATA_URL=http://localhost:5219/data`
@@ -229,14 +230,13 @@ class Chart {
   Chart.fromJson(Json j, {required this.collection})
     : id = j['id'] as String,
       name = j['name'] as String,
-      icon = j['icon'] as String? ?? '',
       logo = j['logo'] as String?,
       description = j['description'] as String? ?? '',
       movies = (j['movies'] as List).cast<String>(),
       series = (j['series'] as List).cast<String>(),
       available = {for (final MapEntry(:key, :value) in ((j['available'] as Json?) ?? const {}).entries) key: (value as List).cast<String>()};
 
-  final String id, name, icon, description;
+  final String id, name, description;
   final String? logo;
   final bool collection;
   final List<String> movies, series;
@@ -273,7 +273,7 @@ class AppData extends ChangeNotifier {
 
   final http.Client _client;
 
-  /// Where files are kept; null in the browser preview.
+  /// Where files are kept; null on the website, where the browser keeps them for a while.
   final Directory? folder;
   final DateTime Function() now;
 

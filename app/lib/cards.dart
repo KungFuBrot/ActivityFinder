@@ -151,7 +151,7 @@ IconData campIcon(Camp c) => c.pitch ? Icons.rv_hookup : Icons.cabin;
 Color campColor(Camp c) => c.pitch ? Palette.rain : const Color(0xFF8ED06C);
 String campKind(Camp c, Texts t) {
   final kind = c.pitch ? t('Wohnmobil-Stellplatz', 'Motorhome pitch') : (c.simple ? t('Einfacher Lagerplatz', 'Basic camp ground') : t('Campingplatz', 'Camp site'));
-  return c.stars == null ? kind : '$kind ${'★' * c.stars!}';
+  return c.stars == null ? kind : '$kind, ${c.stars} ${c.stars == 1 ? t('Stern', 'star') : t('Sterne', 'stars')}';
 }
 
 // ---------------------------------------------------------------- sheets

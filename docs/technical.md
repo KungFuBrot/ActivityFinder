@@ -12,7 +12,9 @@
 | `scripts/places_index.py` | by hand about once a year: German towns for the search, `app/assets/places.json`, and positions of postal codes, `data/postcodes.json` |
 | `scripts/preview.py` | serves the browser preview with local data |
 | `app/` | the Flutter app |
-| `.github/workflows/update.yml` | collects and publishes every morning |
+| `.github/workflows/update.yml` | builds the website and collects its data, every morning and after every push to `main` |
+
+The website is the same app, built for the browser, with the data next to it. So it is always up to date with `main`; nothing has to be done for it.
 
 Collected data is never committed, it would make the repository grow by megabytes a day. The workflow builds it and hands it straight to GitHub Pages.
 
@@ -47,7 +49,8 @@ Consultation hours, council meetings, blood donation and church services are lef
 
 ## App
 
-- Preview: `flutter build web --dart-define=DATA_URL=http://localhost:5219/data`, then `python scripts/preview.py 5219 app/build/web`
+- Browser: Flutter would fetch its drawing engine and fonts from Google. `--no-web-resources-cdn`, the bundled Roboto and `web/flutter_bootstrap.js` prevent that, and the Content Security Policy in `web/index.html` blocks everything but the four services the app needs. A new service has to be added there. Roboto has no emojis, so the scripts take them out of the data, and the app uses icons instead.
+- Preview: `flutter build web --no-web-resources-cdn --dart-define=DATA_URL=http://localhost:5219/data`, then `python scripts/preview.py 5219 app/build/web`
 - Release key: outside the repository, in `keys/activityfinder` in the home folder. Without it, a release build is signed with the debug key.
 - The version is in `pubspec.yaml` and `settings_page.dart`; a test compares them.
 - Permissions: internet and the rough position, the latter only after a tap.
@@ -59,4 +62,4 @@ Flutter writes the folder it builds in into the app. So a release is built from 
 1. Raise the version in `pubspec.yaml`, `settings_page.dart` and the download link in the README, then run the tests and commit.
 2. `git clone <this folder> C:/src/ActivityFinder`, there in `app`: `flutter build apk --release`
 3. `python scripts/check_release.py <app-release.apk>` must find no folders. It also prints the checksum for the release notes.
-4. Name the file `ActivityFinder-<version>.apk`, upload it as a draft release, push, then publish the draft. So the tag points to the right commit.
+4. Name the file `ActivityFinder-<version>.apk`, upload it as a draft release, push, then publish the draft. So the tag points to the right commit. The website publishes itself with the push.

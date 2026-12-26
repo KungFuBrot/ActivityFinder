@@ -7,13 +7,14 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 
 import 'spots.dart';
+import 'store.dart';
 import 'texts.dart';
 
 class Settings extends ChangeNotifier {
-  Settings({this.folder});
+  /// [folder] is where the choices are kept on the phone; the website keeps them in the browser.
+  Settings({Directory? folder}) : _store = Store(folder);
 
-  /// Where the choices are kept; null in the browser preview.
-  final Directory? folder;
+  final Store _store;
 
   static const radii = [10, 25, 50, 100];
 
@@ -30,13 +31,11 @@ class Settings extends ChangeNotifier {
 
   Texts textsFor(Locale phone) => Texts(_lang ?? (phone.languageCode == 'de' ? Lang.de : Lang.en));
 
-  File? get _file => folder == null ? null : File('${folder!.path}/settings.json');
-
   Future<void> load() async {
     try {
-      final file = _file;
-      if (file == null || !file.existsSync()) return;
-      final json = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+      final saved = _store.read();
+      if (saved == null) return;
+      final json = jsonDecode(saved) as Map<String, dynamic>;
       _lang = Lang.values.asNameMap()[json['lang']];
       if (json['spot'] case final Map<String, dynamic> spot) _spot = Spot.fromJson(spot);
       if (radii.contains(json['radius'])) _radius = json['radius'] as int;
@@ -59,8 +58,8 @@ class Settings extends ChangeNotifier {
   void _changed() {
     notifyListeners();
     try {
-      _file?.writeAsStringSync(jsonEncode({if (_lang != null) 'lang': _lang!.name, if (_spot != null) 'spot': _spot!.toJson(), 'radius': _radius}), flush: true);
-    } on FileSystemException catch (e) {
+      _store.write(jsonEncode({if (_lang != null) 'lang': _lang!.name, if (_spot != null) 'spot': _spot!.toJson(), 'radius': _radius}));
+    } on Object catch (e) {
       debugPrint('settings: $e');
     }
   }

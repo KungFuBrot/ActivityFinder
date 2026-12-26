@@ -7,6 +7,7 @@ import json
 import math
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -70,6 +71,8 @@ def plain(text, limit=None):
     text = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</div>", " ", str(text))
     text = html.unescape(re.sub(r"<[^>]+>", "", text))
     text = re.sub(r"\S+@\S+\.\w+", "", text)
+    # Emojis and the invisible marks between them: the font of the app has none.
+    text = "".join(c for c in unicodedata.normalize("NFC", text) if ord(c) < 0x2190 and c != "\u200d" or unicodedata.category(c) not in ("So", "Sk", "Cf", "Mn"))
     text = re.sub(r"[\s\u00a0\u00ad\u200b]+", " ", text).strip()
     if limit and len(text) > limit:
         text = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-–(") + " …"

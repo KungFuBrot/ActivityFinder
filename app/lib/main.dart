@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -73,6 +74,13 @@ class _ActivityFinderAppState extends State<ActivityFinderApp> with WidgetsBindi
           locale: Locale(texts.lang.name),
           supportedLocales: const [Locale('de'), Locale('en')],
           localizationsDelegates: GermanLabels.delegates,
+          // On the website, filters and pages can also be pushed with the mouse.
+          scrollBehavior: const MaterialScrollBehavior().copyWith(dragDevices: PointerDeviceKind.values.toSet()),
+          // Lines that run across a whole computer screen are hard to read.
+          builder: (context, child) => ColoredBox(
+            color: Palette.background,
+            child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 860), child: child)),
+          ),
           home: HomePage(services: widget.services),
         ),
       );

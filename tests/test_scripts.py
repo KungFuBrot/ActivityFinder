@@ -23,6 +23,8 @@ class Texts(unittest.TestCase):
     def test_plain(self):
         self.assertEqual(common.plain("<p>Kaffee &amp; Kuchen</p><p>Info: a.b@c.de</p>"), "Kaffee & Kuchen Info:")
         self.assertEqual(common.plain("eins zwei drei", 9), "eins …")
+        self.assertEqual(common.plain("❄️⛸️ Eislaufen 👨‍👩‍👧 für alle 🎉"), "Eislaufen für alle")
+        self.assertEqual(common.plain("Pu\u0308tz & Čevapčići, 5 °C – „ja“, Κάμπινγκ"), "Pütz & Čevapčići, 5 °C – „ja“, Κάμπινγκ")
 
     def test_link(self):
         self.assertEqual(common.link("http://www.stadt.de/a"), "https://www.stadt.de/a")

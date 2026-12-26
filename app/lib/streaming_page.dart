@@ -48,6 +48,9 @@ class StreamingPageState extends State<StreamingPage> with AutomaticKeepAliveCli
 
   void show(String chart) => setState(() => _chart = chart);
 
+  /// The website has emojis there; these look the same on every device.
+  static const _icons = {'top': Icons.star, 'cosy': Icons.search, kidsChart: Icons.toys};
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -81,7 +84,8 @@ class StreamingPageState extends State<StreamingPage> with AutomaticKeepAliveCli
                     children: [
                       for (final c in streaming.charts)
                         Pill(
-                          c.collection ? '${c.icon} ${c.name}'.trim() : c.name,
+                          c.name,
+                          icon: c.collection ? _icons[c.id] ?? Icons.playlist_play : null,
                           selected: c.id == chart.id,
                           leading: c.logo == null ? null : ClipOval(child: Image.network('https://image.tmdb.org/t/p/w92${c.logo}', width: 30, height: 30, errorBuilder: (_, _, _) => const SizedBox(width: 6))),
                           onTap: () => show(c.id),
@@ -150,10 +154,16 @@ class PosterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title = streaming.titles[id]!, t = Texts.of(context);
-    Widget label(String text) => Container(
+    Widget label(String text, {bool star = false}) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(color: const Color(0xB3000000), borderRadius: BorderRadius.circular(6)),
-      child: Text(text, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (star) const Padding(padding: EdgeInsets.only(right: 3), child: Icon(Icons.star, size: 13)),
+          Text(text, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+        ],
+      ),
     );
     final below = where != null && where!.isNotEmpty ? where!.map(streaming.serviceName).join(', ') : (title.year?.toString() ?? '');
     return Semantics(
@@ -173,7 +183,7 @@ class PosterCard extends StatelessWidget {
                   children: [
                     Poster(title),
                     if (rank != null) Positioned(left: 6, top: 6, child: label('$rank')),
-                    if (title.rating != null) Positioned(right: 6, bottom: 6, child: label('★ ${t.decimal(title.rating!)}')),
+                    if (title.rating != null) Positioned(right: 6, bottom: 6, child: label(t.decimal(title.rating!), star: true)),
                   ],
                 ),
               ),
@@ -207,7 +217,7 @@ class PosterCard extends StatelessWidget {
                   children: [
                     Text(title.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.25)),
                     const SizedBox(height: 6),
-                    Text([if (title.year != null) '${title.year}', if (title.rating != null) '★ ${t.decimal(title.rating!)}'].join(' · '), style: mutedText),
+                    Text([if (title.year != null) '${title.year}', if (title.rating != null) t('Bewertung ${t.decimal(title.rating!)}', 'Rating ${t.decimal(title.rating!)}')].join(' · '), style: mutedText),
                     if (where != null && where!.isNotEmpty)
                       Padding(padding: const EdgeInsets.only(top: 10), child: Wrap(spacing: 6, runSpacing: 6, children: [for (final s in where!) Tag(streaming.serviceName(s), color: const Color(0xFF90CEA1))])),
                   ],

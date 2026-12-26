@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'around.dart';
@@ -38,7 +39,7 @@ class _SettingsPageState extends State<SettingsPage> {
           const SizedBox(height: 10),
           Choice<Lang?>(
             selected: services.settings.lang,
-            options: {null: t('Wie das Handy', 'Like the phone'), Lang.de: 'Deutsch', Lang.en: 'English'},
+            options: {null: kIsWeb ? t('Automatisch', 'Automatic') : t('Wie das Handy', 'Like the phone'), Lang.de: 'Deutsch', Lang.en: 'English'},
             onChanged: (lang) => services.settings.lang = lang,
           ),
           if (!t.german)
@@ -86,6 +87,7 @@ class _SettingsPageState extends State<SettingsPage> {
             ],
           ),
           const SizedBox(height: 6),
+          if (kIsWeb) LinkButton(t('Als App für Android holen', 'Get the Android app'), '$repoUrl#install') else LinkButton(t('Im Browser öffnen, auch am Computer', 'Open in the browser, also on a computer'), appSite),
           LinkButton(t('Neue Versionen und Quellcode', 'New versions and source code'), '$repoUrl/releases'),
           Align(
             alignment: Alignment.centerLeft,

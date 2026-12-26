@@ -150,7 +150,7 @@ class NoPosition implements Exception {
 /// One rough position, only when asked for. The app never follows the phone.
 Future<({double lat, double lon})> locatePhone(Texts t) async {
   if (!await Geolocator.isLocationServiceEnabled()) {
-    throw NoPosition(t('Der Standort ist am Handy ausgeschaltet.', 'Location is switched off on the phone.'));
+    throw NoPosition(t('Der Standort ist auf dem Gerät ausgeschaltet.', 'Location is switched off on the device.'));
   }
   var permission = await Geolocator.checkPermission();
   if (permission == LocationPermission.denied) permission = await Geolocator.requestPermission();
@@ -161,7 +161,7 @@ Future<({double lat, double lon})> locatePhone(Texts t) async {
     final p = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 15)));
     return (lat: p.latitude, lon: p.longitude);
   } on Object {
-    final last = await Geolocator.getLastKnownPosition();
+    final last = kIsWeb ? null : await Geolocator.getLastKnownPosition(); // browsers do not remember one
     if (last == null) throw NoPosition(t('Der Standort ist gerade nicht zu finden. Gib einfach deinen Ort ein.', 'The position cannot be found right now. Just enter your town.'));
     return (lat: last.latitude, lon: last.longitude);
   }

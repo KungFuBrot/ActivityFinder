@@ -1,4 +1,5 @@
-name: Collect data and publish
+# The website is the app itself plus its data. So every change to the app is on the website a few minutes later.
+name: Publish website and data
 
 on:
   schedule:
@@ -6,7 +7,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: ["app/**", "docs/**", "**.md"]
+    paths-ignore: ["docs/**", "**.md"]
+
+env:
+  FLUTTER: "3.50.4"
 
 permissions:
   contents: read
@@ -43,15 +47,38 @@ jobs:
         run: python scripts/update.py
         continue-on-error: true
 
-      # Nothing that fails these tests is published; the site then keeps yesterday's data.
+      # Nothing that fails these tests is published; the site then stays as it is.
       - name: Test scripts and data
         run: python -m unittest discover tests
+
+      # The app only has to be built again when something in it has changed.
+      - uses: actions/cache@v5
+        id: website
+        with:
+          path: app/build/web
+          key: website-${{ env.FLUTTER }}-${{ hashFiles('app/**', '.github/workflows/update.yml') }}
+
+      - name: Test and build the app for the browser
+        if: steps.website.outputs.cache-hit != 'true'
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          export PATH="$RUNNER_TEMP/flutter/bin:$PATH"
+          flutter --disable-analytics
+          cd app
+          flutter test
+          # Without the second option parts of it would be fetched from Google.
+          flutter build web --base-href "/${GITHUB_REPOSITORY#*/}/" --no-web-resources-cdn --no-wasm-dry-run
+
+      - name: Put app and data together
+        run: |
+          cp -r app/build/web site
+          cp -r public/data site/data
 
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: public
+          path: site
 
       # GitHub switches off schedules after 60 days without a commit. Data is not committed here, so say "still needed".
       - name: Keep the schedule alive

@@ -1,6 +1,8 @@
 # ActivityFinder 🌅
 
-**What is on near me today?** An Android app with events, family trips, ideas for the day, streaming charts for Germany, and a camp site search for all of Europe. In **German and English**, in the style of [Durchblick](https://github.com/KungFuBrot/Durchblick) and [OpenHikeAndBike](https://github.com/KungFuBrot/OpenHikeAndBike).
+**What is on near me today?** A website and Android app with events, family trips, ideas for the day, streaming charts for Germany, and a camp site search for all of Europe. In **German and English**, in the style of [Durchblick](https://github.com/KungFuBrot/Durchblick) and [OpenHikeAndBike](https://github.com/KungFuBrot/OpenHikeAndBike).
+
+### ➜ [Open in the browser](https://kungfubrot.github.io/ActivityFinder/) or [install the Android app](#install)
 
 <img src="docs/discover.jpg" alt="Events near Regensburg, by day and with their distance" width="200"> <img src="docs/family.jpg" alt="Events for children in Berlin" width="200"> <img src="docs/ideas.jpg" alt="Today's weather and ideas that suit it" width="200"> <img src="docs/camping.jpg" alt="Camp sites around Lake Garda" width="200">
 
@@ -20,13 +22,13 @@
 - **Streaming:** the charts of [Was läuft gerade?](https://kungfubrot.github.io/Streaming/)
 - **Camping:** 53,000 camp sites and motorhome pitches in 46 European countries, around any town, island, lake or region, or by name
 
-Lists can be shown on a map. What was loaded once also works offline.
+Lists can be shown on a map. On the phone, what was loaded once also works offline.
 
 ## Good to know
 
 - **Events depend on open data.** Good coverage: Bavaria, Berlin, Schleswig-Holstein and Karlsruhe; some for Cologne, Neuss, Ingolstadt and Rhineland-Palatinate. Elsewhere the app only knows league matches and says so. Places to go cover all of Germany.
 - **Camping leaves out** Russia, Belarus and Ukraine because of the war, and Turkey.
-- **Your place stays on the phone.** The app downloads files for rough areas and rounds the position for the weather. No account, no tracking, no ads.
+- **Your place stays on your device.** The app downloads files for rough areas and rounds the position for the weather. No account, no cookies, no tracking, no ads, and the website loads nothing from Google.
 
 ## Run it yourself
 
