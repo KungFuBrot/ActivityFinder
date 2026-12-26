@@ -11,7 +11,8 @@ import sys
 import zipfile
 from pathlib import Path
 
-NEUTRAL = b"file:///C:/src/"
+# The folder for releases, and the build servers of GitHub, on which ready-made libraries such as MapLibre were built.
+NEUTRAL = (b"file:///C:/src/", b"/home/runner/")
 PATHS = re.compile(rb"(?i)(?:file:///[a-z]:/|[a-z]:[\\/]+users[\\/]+|/home/|/users/)[\x20-\x7e]{3,120}")
 
 
