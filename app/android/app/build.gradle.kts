@@ -8,11 +8,11 @@ plugins {
 
 // The key for published versions lives outside the repository. Without it a release build
 // uses the debug key, which is fine for a phone of your own.
-val keyFile = File(System.getProperty("user.home"), "keys/washeute/key.properties")
+val keyFile = File(System.getProperty("user.home"), "keys/activityfinder/key.properties")
 val key = Properties().apply { if (keyFile.exists()) keyFile.inputStream().use { load(it) } }
 
 android {
-    namespace = "io.github.kungfubrot.washeute"
+    namespace = "io.github.kungfubrot.activityfinder"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -22,7 +22,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.kungfubrot.washeute"
+        applicationId = "io.github.kungfubrot.activityfinder"
         // Android 8, for the adaptive icon
         minSdk = 26
         targetSdk = flutter.targetSdkVersion

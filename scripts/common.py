@@ -24,7 +24,7 @@ COUNTRIES = (
 ).split()
 
 # A plain name without contact details, on purpose.
-USER_AGENT = "WasHeute/1.0"
+USER_AGENT = "ActivityFinder/1.0"
 
 # Set by update.py --raw: keeps every answer, so that working on the scripts does not ask the sources again.
 raw_folder = None

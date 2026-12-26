@@ -31,19 +31,19 @@ Future<void> main() async {
   final settings = Settings(folder: folder);
   final (towns, _) = await (Towns.load(), settings.load()).wait;
   unawaited(data.tidy());
-  runApp(WasHeuteApp(services: Services(data: data, settings: settings, towns: towns, locate: locatePhone)));
+  runApp(ActivityFinderApp(services: Services(data: data, settings: settings, towns: towns, locate: locatePhone)));
 }
 
-class WasHeuteApp extends StatefulWidget {
-  const WasHeuteApp({super.key, required this.services});
+class ActivityFinderApp extends StatefulWidget {
+  const ActivityFinderApp({super.key, required this.services});
 
   final Services services;
 
   @override
-  State<WasHeuteApp> createState() => _WasHeuteAppState();
+  State<ActivityFinderApp> createState() => _ActivityFinderAppState();
 }
 
-class _WasHeuteAppState extends State<WasHeuteApp> with WidgetsBindingObserver {
+class _ActivityFinderAppState extends State<ActivityFinderApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -67,7 +67,7 @@ class _WasHeuteAppState extends State<WasHeuteApp> with WidgetsBindingObserver {
       return TextsScope(
         texts: texts,
         child: MaterialApp(
-          title: 'Was heute?',
+          title: 'ActivityFinder',
           debugShowCheckedModeBanner: false,
           theme: appTheme(),
           locale: Locale(texts.lang.name),
@@ -131,7 +131,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final t = Texts.of(context), services = widget.services;
     final tabs = [
-      (t('Entdecken', 'Discover'), t('Was heute?', 'Was heute?'), Icons.explore_outlined, Icons.explore),
+      (t('Entdecken', 'Discover'), 'ActivityFinder', Icons.explore_outlined, Icons.explore),
       (t('Familie', 'Family'), t('Für Familien', 'For families'), Icons.family_restroom_outlined, Icons.family_restroom),
       (t('Ideen', 'Ideas'), t('Ideen für den Tag', 'Ideas for the day'), Icons.lightbulb_outline, Icons.lightbulb),
       ('Streaming', t('Was läuft gerade?', 'What to watch'), Icons.live_tv_outlined, Icons.live_tv),

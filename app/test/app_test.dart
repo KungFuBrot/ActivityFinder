@@ -5,13 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:washeute/around.dart';
-import 'package:washeute/data.dart';
-import 'package:washeute/main.dart';
-import 'package:washeute/settings.dart';
-import 'package:washeute/spots.dart';
-import 'package:washeute/texts.dart';
-import 'package:washeute/ui.dart';
+import 'package:activityfinder/around.dart';
+import 'package:activityfinder/data.dart';
+import 'package:activityfinder/main.dart';
+import 'package:activityfinder/settings.dart';
+import 'package:activityfinder/spots.dart';
+import 'package:activityfinder/texts.dart';
+import 'package:activityfinder/ui.dart';
 
 final now = DateTime(2026, 12, 26, 11); // a Saturday
 
@@ -117,7 +117,7 @@ void main() {
     data = AppData(client: client(online: online), clock: () => now, onTheSide: <M, R>(work, input) async => work(input));
     settings = Settings()..lang = lang;
     if (spot != null) settings.search(spot: spot);
-    await tester.pumpWidget(WasHeuteApp(services: Services(data: data, settings: settings, towns: towns, locate: locate ?? (_) async => throw const NoPosition('Kein Standort'), europe: () async => europe)));
+    await tester.pumpWidget(ActivityFinderApp(services: Services(data: data, settings: settings, towns: towns, locate: locate ?? (_) async => throw const NoPosition('Kein Standort'), europe: () async => europe)));
     await tester.pumpAndSettle();
   }
 
@@ -306,7 +306,7 @@ void main() {
 
   test('files are kept on the phone and used without internet', () async {
     asked = [];
-    final folder = Directory.systemTemp.createTempSync('washeute');
+    final folder = Directory.systemTemp.createTempSync('activityfinder');
     addTearDown(() => folder.deleteSync(recursive: true));
     final first = AppData(client: client(), folder: folder, clock: DateTime.now);
     expect(await first.loadAround(regensburg, 25), true);

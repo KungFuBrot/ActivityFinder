@@ -1,4 +1,4 @@
-# Was heute? 🌅
+# ActivityFinder 🌅
 
 **What is on near me today?** An Android app with events, family trips, ideas for the day, streaming charts for Germany, and a camp site search for all of Europe. In **German and English**, in the style of [Durchblick](https://github.com/KungFuBrot/Durchblick) and [OpenHikeAndBike](https://github.com/KungFuBrot/OpenHikeAndBike).
 
@@ -6,11 +6,11 @@
 
 ## Install
 
-1. On the phone, download [WasHeute-1.0.0.apk](https://github.com/KungFuBrot/WasHeute/releases/download/v1.0.0/WasHeute-1.0.0.apk) (Android 8 or newer).
+1. On the phone, download [ActivityFinder-1.1.0.apk](https://github.com/KungFuBrot/ActivityFinder/releases/download/v1.1.0/ActivityFinder-1.1.0.apk) (Android 8 or newer).
 2. Open the file. Android asks once whether your browser may install apps: allow it.
 3. If Play Protect warns about an unknown developer, choose **More details → Install anyway**. The app is not in the Play Store, so Google does not know it.
 
-**Update:** install the newer file from the [releases](https://github.com/KungFuBrot/WasHeute/releases) over the old one. New events arrive by themselves every morning.
+**Update:** install the newer file from the [releases](https://github.com/KungFuBrot/ActivityFinder/releases) over the old one. New events arrive by themselves every morning.
 
 ## What it shows
 

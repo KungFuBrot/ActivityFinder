@@ -1,15 +1,15 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:washeute/data.dart';
-import 'package:washeute/days.dart';
-import 'package:washeute/events_page.dart';
-import 'package:washeute/ideas.dart';
-import 'package:washeute/kinds.dart';
-import 'package:washeute/settings_page.dart';
-import 'package:washeute/spots.dart';
-import 'package:washeute/texts.dart';
-import 'package:washeute/weather.dart';
+import 'package:activityfinder/data.dart';
+import 'package:activityfinder/days.dart';
+import 'package:activityfinder/events_page.dart';
+import 'package:activityfinder/ideas.dart';
+import 'package:activityfinder/kinds.dart';
+import 'package:activityfinder/settings_page.dart';
+import 'package:activityfinder/spots.dart';
+import 'package:activityfinder/texts.dart';
+import 'package:activityfinder/weather.dart';
 
 Event event(String name, {List<String>? d, List<String>? r, String k = 'musik'}) => Event.fromJson({'n': name, 'k': k, 'y': 49.0, 'x': 12.1, 's': 'by', 'd': ?d, 'r': ?r});
 
@@ -206,7 +206,7 @@ void main() {
 
   test('the version is the same everywhere', () {
     expect(File('pubspec.yaml').readAsStringSync(), contains('version: $appVersion+'));
-    expect(File('../README.md').readAsStringSync(), contains('[WasHeute-$appVersion.apk](https://github.com/KungFuBrot/WasHeute/releases/download/v$appVersion/WasHeute-$appVersion.apk)'));
+    expect(File('../README.md').readAsStringSync(), contains('[ActivityFinder-$appVersion.apk](https://github.com/KungFuBrot/ActivityFinder/releases/download/v$appVersion/ActivityFinder-$appVersion.apk)'));
   });
 
   test('kinds match the scripts', () {

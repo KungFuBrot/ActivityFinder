@@ -6,7 +6,7 @@ import 'texts.dart';
 import 'ui.dart';
 
 /// Must match `version` in pubspec.yaml; a test checks that.
-const appVersion = '1.0.0';
+const appVersion = '1.1.0';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key, required this.services});
@@ -82,7 +82,7 @@ class _SettingsPageState extends State<SettingsPage> {
             children: [
               const SunMark(size: 40),
               const SizedBox(width: 12),
-              Expanded(child: Text(t('Was heute? $appVersion\nEin privates Projekt.', 'Was heute? $appVersion\nA private project.'), style: const TextStyle(height: 1.45))),
+              Expanded(child: Text(t('ActivityFinder $appVersion\nEin privates Projekt.', 'ActivityFinder $appVersion\nA private project.'), style: const TextStyle(height: 1.45))),
             ],
           ),
           const SizedBox(height: 6),
@@ -91,7 +91,7 @@ class _SettingsPageState extends State<SettingsPage> {
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
               style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4)),
-              onPressed: () => showLicensePage(context: context, applicationName: 'Was heute?', applicationVersion: appVersion),
+              onPressed: () => showLicensePage(context: context, applicationName: 'ActivityFinder', applicationVersion: appVersion),
               icon: const Icon(Icons.description_outlined, size: 18),
               label: Text(t('Lizenzen der verwendeten Software', 'Licences of the software used')),
             ),

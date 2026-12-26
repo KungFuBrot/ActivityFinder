@@ -17,11 +17,11 @@ import 'kinds.dart';
 import 'spots.dart';
 import 'weather.dart';
 
-const repoUrl = 'https://github.com/KungFuBrot/WasHeute';
+const repoUrl = 'https://github.com/KungFuBrot/ActivityFinder';
 const streamingSite = 'https://kungfubrot.github.io/Streaming/';
 
 /// Another address for trying things out: `--dart-define=DATA_URL=http://localhost:5219/data`
-const dataUrl = String.fromEnvironment('DATA_URL', defaultValue: 'https://kungfubrot.github.io/WasHeute/data');
+const dataUrl = String.fromEnvironment('DATA_URL', defaultValue: 'https://kungfubrot.github.io/ActivityFinder/data');
 
 typedef Json = Map<String, dynamic>;
 

@@ -144,7 +144,7 @@ class _MapPageState extends State<MapPage> {
           interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
         ),
         children: [
-          TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'io.github.kungfubrot.washeute', maxNativeZoom: 19, tileBuilder: _dark),
+          TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'io.github.kungfubrot.activityfinder', maxNativeZoom: 19, tileBuilder: _dark),
           if (spot != null)
             CircleLayer(
               circles: [

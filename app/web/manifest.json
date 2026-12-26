@@ -1,6 +1,6 @@
 {
-    "name": "Was heute?",
-    "short_name": "Was heute?",
+    "name": "ActivityFinder",
+    "short_name": "ActivityFinder",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0A0C11",
