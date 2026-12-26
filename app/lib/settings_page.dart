@@ -69,7 +69,7 @@ class _SettingsPageState extends State<SettingsPage> {
             Text(t('Stand der Daten: ${t.longDate(index.date)}', 'Data as of ${t.longDate(index.date)}'), style: mutedText),
             for (final s in index.sources.values) LinkButton('${s.name} (${s.licence}), ${t.number(s.count)}', s.url),
           ],
-          LinkButton(t('OpenStreetMap (ODbL): Aktivitäten, Camping, Karte', 'OpenStreetMap (ODbL): activities, camping, map'), 'https://www.openstreetmap.org/copyright'),
+          LinkButton(t('OpenStreetMap (ODbL): Aktivitäten, Camping, Karte, Postleitzahlen', 'OpenStreetMap (ODbL): activities, camping, map, postal codes'), 'https://www.openstreetmap.org/copyright'),
           LinkButton(t('Deutscher Wetterdienst über Bright Sky', 'German weather service via Bright Sky'), 'https://brightsky.dev/'),
           LinkButton(t('Streaming-Charts: TMDB und JustWatch', 'Streaming charts: TMDB and JustWatch'), streamingSite),
           LinkButton(t('Orte: GeoNames (CC BY 4.0)', 'Towns: GeoNames (CC BY 4.0)'), 'https://www.geonames.org/'),

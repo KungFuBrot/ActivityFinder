@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import common  # noqa: E402
 import events  # noqa: E402
 import places  # noqa: E402
+import places_index  # noqa: E402
 import update  # noqa: E402
 
 DAY = dt.date(2026, 12, 26)
@@ -51,10 +52,17 @@ class Towns(unittest.TestCase):
         middle, edge = towns.find("10115"), towns.find("12587")  # both in Berlin
         self.assertGreater(common.distance_km(middle[:2], edge[:2]), 15)
         self.assertLess(common.distance_km(towns.find("93047")[:2], (49.018, 12.099)), 3)
+        self.assertEqual(towns.find("23568")[2], "Lübeck")
         self.assertEqual(towns.find(None, "Regensburg")[2], "Regensburg")
         ambiguous = next(name for name, same in towns.by_name.items() if len(same) > 1)
         self.assertIsNone(towns.find("00000", ambiguous))
         self.assertEqual(towns.nearest(49.015, 12.1), "Regensburg")
+
+
+class PlacesIndex(unittest.TestCase):
+    def test_names(self):
+        self.assertEqual([places_index.tidy(n) for n in ("Chemnitz, Sachsen", "Hagenburg Hagenburg", "Bad Düben", "Lübeck")], ["Chemnitz", "Hagenburg", "Bad Düben", "Lübeck"])
+        self.assertEqual([places_index.short(n) for n in ("Neustadt (Dosse) u.a.", "Dahme u.a.", "Halle/ Saale", "Lübeck")], ["Neustadt", "Dahme", "Halle", "Lübeck"])
 
 
 class Events(unittest.TestCase):

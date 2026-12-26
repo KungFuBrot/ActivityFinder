@@ -91,6 +91,25 @@ void main() {
       expect(towns.search('x'), isEmpty);
       expect(towns.nearest(49.015, 12.1).name, 'Regensburg');
     });
+
+    test('every postal code finds its town', () async {
+      final towns = await Towns.load();
+      for (final (text, name) in [
+        // GeoNames gives no accuracy for these, as for companies.
+        ('23566', 'Lübeck'), ('23568', 'Lübeck'), ('23569', 'Lübeck'), ('68305', 'Mannheim'), ('14467', 'Potsdam'), ('24159', 'Kiel'), ('39120', 'Magdeburg'), ('65207', 'Wiesbaden'), ('64646', 'Heppenheim (Bergstraße)'), //
+        // GeoNames does not have these at all.
+        ('04861', 'Torgau'), ('99090', 'Erfurt'), ('64760', 'Oberzent'), ('33333', 'Gütersloh'), //
+        // The main town comes before the villages with the same code.
+        ('17291', 'Prenzlau'), ('16845', 'Neustadt (Dosse)'), //
+        // Written with the town, and the code of post office boxes.
+        ('23568 Lübeck', 'Lübeck'), ('D-23568', 'Lübeck'), ('23501', 'Lübeck'), //
+        ('Heppenheim', 'Heppenheim (Bergstraße)'), ('Roßlau', 'Roßlau'),
+      ]) {
+        expect(towns.search(text).firstOrNull?.name, name, reason: text);
+      }
+      expect({for (final t in towns.all) ...t.codes.split(' ')}.length, greaterThan(8300));
+      expect(towns.all.where((t) => RegExp('GmbH|Sparkasse|Amtsgericht').hasMatch(t.name)), isEmpty);
+    });
   });
 
   group('Europe', () {
@@ -104,6 +123,7 @@ void main() {
         final found = europe.search(text).first;
         expect((found.name, found.country), (name, country), reason: text);
       }
+      expect(europe.search('23 August').first.country, 'RO', reason: 'a name, not a postal code');
       expect(europe.search('Gardasee').first.spot.wide, true);
       expect(europe.search('Regensburg').where((t) => t.name == 'Regensburg').length, 1);
       expect(europe.nearest(45.44, 12.33).name, 'Venedig');

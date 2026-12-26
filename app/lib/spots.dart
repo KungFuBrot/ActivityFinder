@@ -103,8 +103,15 @@ class Towns {
   List<Town> search(String text, {int limit = 8}) {
     final wanted = plain(text);
     if (wanted.length < 2) return const [];
-    if (RegExp(r'^\d+$').hasMatch(wanted)) {
-      return all.where((t) => t.codes.isNotEmpty && t.codes.split(' ').any((c) => c.startsWith(wanted))).take(limit).toList();
+    // "23568", also "23568 Lübeck" and "D-23568"
+    final match = RegExp(r'^(\d{2,5})$|^(?:d )?(\d{5})\b').firstMatch(wanted), code = match?[1] ?? match?[2];
+    if (code != null) {
+      final found = _withCode(code, limit);
+      // Post office boxes and companies have codes of their own; the codes around them begin with the same digits.
+      for (var n = 4; code.length == 5 && found.isEmpty && n > 1; n--) {
+        found.addAll(_withCode(code.substring(0, n), limit));
+      }
+      return found;
     }
     final other = _loose(wanted);
     final exact = <Town>[], begins = <Town>[], contains = <Town>[];
@@ -126,6 +133,8 @@ class Towns {
     }
     return result;
   }
+
+  List<Town> _withCode(String code, int limit) => all.where((t) => t.codes.isNotEmpty && t.codes.split(' ').any((c) => c.startsWith(code))).take(limit).toList();
 
   Town nearest(double lat, double lon) {
     final here = Spot('', lat, lon);

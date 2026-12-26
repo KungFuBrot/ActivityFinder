@@ -67,7 +67,7 @@ class Texts {
     if (text.trim() == '24/7') return call('Immer geöffnet', 'Always open');
     final words = german ? _hoursDe : _hoursEn;
     text = text.replaceAllMapped(RegExp(r'\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH|off|closed|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|sunrise|sunset|easter)\b'), (m) => words[m[1]] ?? m[1]!);
-    return text.replaceAllMapped(RegExp(r'(?<=[\wäöü.])-(?=[\wäöü])'), (_) => '–').replaceAll('"', '');
+    return text.replaceAllMapped(RegExp(r'([\wäöü.])-(?=[\wäöü])'), (m) => '${m[1]}–').replaceAll('"', '');
   }
 
   static const _hoursDe = {

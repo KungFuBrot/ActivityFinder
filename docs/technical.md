@@ -9,7 +9,7 @@
 | `scripts/places.py` | places and camp sites from OpenStreetMap |
 | `scripts/venues_index.py` | by hand each summer: home grounds of the league teams, `data/venues.json` |
 | `scripts/europe_index.py` | by hand about once a year: towns, islands, lakes and regions of Europe with German names, `app/assets/europe.json` |
-| `scripts/places_index.py` | by hand about once a year: German towns for the search, `app/assets/places.json`, and positions of postal codes, `data/postcodes.json` |
+| `scripts/places_index.py` | by hand about once a year: German towns for the search, `app/assets/places.json`, and positions of postal codes, `data/postcodes.json`. GeoNames mixes places with companies that have their own code; the postal code areas of OpenStreetMap tell them apart, and the script stops if one of these codes has no town |
 | `scripts/preview.py` | serves the browser preview with local data |
 | `app/` | the Flutter app |
 | `.github/workflows/update.yml` | builds the website and collects its data, every morning and after every push to `main` |
