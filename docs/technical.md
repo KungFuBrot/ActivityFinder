@@ -51,3 +51,12 @@ Consultation hours, council meetings, blood donation and church services are lef
 - Release key: outside the repository, in `keys/washeute` in the home folder. Without it, a release build is signed with the debug key.
 - The version is in `pubspec.yaml` and `settings_page.dart`; a test compares them.
 - Permissions: internet and the rough position, the latter only after a tap.
+
+## Making a release
+
+Flutter writes the folder it builds in into the app. So a release is built from a fresh copy in a neutral folder:
+
+1. Raise the version in `pubspec.yaml`, `settings_page.dart` and the download link in the README, then run the tests and commit.
+2. `git clone <this folder> C:/src/WasHeute`, there in `app`: `flutter build apk --release`
+3. `python scripts/check_release.py <app-release.apk>` must find no folders. It also prints the checksum for the release notes.
+4. Name the file `WasHeute-<version>.apk`, upload it as a draft release, push, then publish the draft. So the tag points to the right commit.
