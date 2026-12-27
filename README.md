@@ -38,7 +38,7 @@ python -m unittest discover tests
 cd app && flutter test && flutter build apk
 ```
 
-Data sources, file format and yearly maintenance: [docs/technical.md](docs/technical.md)
+What it is meant to be: [docs/SPEC.md](docs/SPEC.md). Data sources, file format and yearly maintenance: [docs/technical.md](docs/technical.md)
 
 ## Sources
 
