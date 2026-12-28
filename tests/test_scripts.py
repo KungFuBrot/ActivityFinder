@@ -15,6 +15,7 @@ import common  # noqa: E402
 import events  # noqa: E402
 import places  # noqa: E402
 import places_index  # noqa: E402
+import streaming  # noqa: E402
 import update  # noqa: E402
 
 DAY = dt.date(2026, 12, 26)
@@ -200,6 +201,89 @@ class Update(unittest.TestCase):
 
 
 @unittest.skipUnless((ROOT / "public" / "data" / "index.json").exists(), "no data yet: run scripts/update.py")
+class Streaming(unittest.TestCase):
+    CONFIG = {
+        "region": "DE", "language": "de-DE", "perType": 2, "monetization": "flatrate|free|ads",
+        "services": [{"id": "disney", "name": "Disney+", "match": ["Disney+"]}, {"id": "arte", "name": "arte", "match": ["Arte"]}, {"id": "wow", "name": "WOW", "match": ["WOW"]}],
+        "collections": [
+            {"id": "top", "kind": "top", "name": "Aktuell top", "pool": 2, "minVotes": {"movie": 300}},
+            {"id": "kinder", "name": "Kinder ab 4", "strictYear": True, "maxFsk": 0, "fskExceptions": ["Pocoyo (2005)"], "titles": {"movie": ["Zog (2018)", "Falsches Jahr (1990)", "Ab 12 (2020)"], "tv": ["Pocoyo (2005)"]}},
+        ],
+    }
+    FILMS = {
+        1: ("Zog", "2018-12-25", 7.26, 1, [], "0"), 2: ("Ab 12", "2020-01-01", 9.0, 1, [], "12"), 3: ("Großer Film", "2026-01-01", 8.0, 900, [], None),
+        4: ("Falsches Jahr", "2019-01-01", 9.9, 1, [], None), 5: ("Nur zum Kaufen", "2026-01-01", 9.5, 800, None, None),
+    }
+
+    def setUp(self):
+        self.broken = set()
+
+    def ask(self, path, **more):
+        """TMDB in small. Films 1 to 5 run at Disney Plus (id 337), the last one only for sale."""
+        if any(b in path + str(more.get("with_watch_providers")) for b in self.broken):
+            raise OSError("no answer")
+        film = lambda i: {"id": i, "title": self.FILMS[i][0], "release_date": self.FILMS[i][1], "vote_average": self.FILMS[i][2], "vote_count": self.FILMS[i][3], "overview": "🎬 Worum <b>es</b> geht."}  # noqa: E731
+        pocoyo = {"id": 9, "name": "Pocoyo", "first_air_date": "2005-01-07", "vote_average": 7.0}
+        if path.startswith("/watch/providers"):
+            return {"results": [{"provider_id": 337, "provider_name": "Disney Plus", "logo_path": "/d.jpg"}, {"provider_id": 234, "provider_name": "Arte"}]}
+        if path.startswith("/discover"):
+            return {"results": [film(5), film(3), film(1), film(2)] if path.endswith("movie") else [pocoyo], "total_pages": 1}
+        if path == "/search/movie":
+            return {"results": [film(i) for i, f in self.FILMS.items() if f[0] == more["query"] and str(more.get("year", ""))[:4] in ("", f[1][:4])]}
+        if path == "/search/tv":
+            return {"results": [pocoyo]}
+        if path.endswith("/watch/providers"):
+            return {"results": {"DE": {"buy" if path == "/movie/5/watch/providers" else "flatrate": [{"provider_id": 337}]}}}
+        if path.endswith("/release_dates"):
+            rating = self.FILMS[int(path.split("/")[2])][5]
+            return {"results": [{"iso_3166_1": "US", "release_dates": [{"certification": "PG"}]}, {"iso_3166_1": "DE", "release_dates": [{"certification": rating or ""}]}]}
+        return {"results": [{"iso_3166_1": "DE", "rating": "6"}]}
+
+    def collect(self, previous=None):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "streaming.json"
+            file.write_text(json.dumps(self.CONFIG), encoding="utf-8")
+            with mock.patch.object(streaming, "CONFIG", file), mock.patch.object(streaming, "ask", self.ask), mock.patch("builtins.print"):
+                return streaming.streaming(previous)
+
+    def test_services_and_lists(self):
+        data = self.collect()
+        self.assertEqual([(s["id"], s["providers"], s["movies"]) for s in data["services"]], [("disney", [337], ["m5", "m3"]), ("arte", [234], ["m5", "m3"])])
+        self.assertEqual(data["missing"], ["WOW"])
+        top, kids = data["collections"]
+        self.assertEqual(top["movies"], ["m2", "m3"])  # best rated first, without the one that is only for sale
+        self.assertEqual(top["available"]["m3"], ["disney"])
+        self.assertEqual((kids["movies"], kids["series"]), (["m1"], ["t9"]))  # wrong year and age 12 left out, the exception kept
+        self.assertEqual(data["titles"]["m1"], {"title": "Zog", "year": 2018, "type": "movie", "poster": None, "rating": 7.3, "overview": "Worum es geht.", "url": "https://www.themoviedb.org/movie/1"})
+        for group in data["services"] + data["collections"]:
+            self.assertLessEqual({*group["movies"], *group["series"]}, set(data["titles"]))
+
+    def test_a_failing_service_keeps_its_last_state(self):
+        before = self.collect()
+        self.broken = {"234"}  # Arte, and with it the list that asks for all services
+        after = self.collect(before)
+        self.assertEqual(after["services"][1], before["services"][1])
+        self.assertEqual(after["collections"][0], before["collections"][0])
+        self.assertEqual(self.collect()["missing"], ["arte", "WOW"])
+
+    def test_no_service_at_all_stops(self):
+        self.broken = {"/discover"}
+        with self.assertRaises(RuntimeError):
+            self.collect()
+
+    def test_without_a_token_nothing_is_asked(self):
+        with mock.patch.dict("os.environ", clear=True), mock.patch.object(streaming, "fetch_json") as fetch, self.assertRaisesRegex(RuntimeError, "TMDB_TOKEN"):
+            streaming.ask("/x")
+        fetch.assert_not_called()
+
+    def test_the_lists_in_use(self):
+        config = json.loads(streaming.CONFIG.read_text(encoding="utf-8"))
+        self.assertEqual([c["id"] for c in config["collections"]], ["top", "cosy", "kinder"])  # known to the app
+        kids = config["collections"][2]
+        self.assertEqual(kids["maxFsk"], 0)
+        self.assertLessEqual(set(kids["fskExceptions"]), {t for list_ in kids["titles"].values() for t in list_})
+
+
 class Data(unittest.TestCase):
     """What was collected must be fit for the app."""
 
@@ -221,6 +305,16 @@ class Data(unittest.TestCase):
         self.assertEqual(len(self.items["camping"]), len(self.names))
         countries = {c["cc"] for c in self.items["camping"]}
         self.assertLessEqual({"DE", "FR", "IT", "ES", "NL", "HR", "GB", "SE", "NO", "DK", "AT", "CH", "PL", "GR", "PT"}, countries)
+
+    def test_streaming(self):
+        file = self.folder / "streaming.json"
+        if not file.exists():
+            self.skipTest("needs TMDB_TOKEN")
+        data = json.loads(file.read_text(encoding="utf-8"))
+        self.assertGreater(len(data["services"]), 4)
+        for group in data["services"] + data["collections"]:
+            self.assertLessEqual({*group["movies"], *group["series"]}, set(data["titles"]), group["id"])
+        self.assertTrue(all(t["url"].startswith("https://www.themoviedb.org/") for t in data["titles"].values()))
 
     def test_fields(self):
         for item in self.items["events"]:

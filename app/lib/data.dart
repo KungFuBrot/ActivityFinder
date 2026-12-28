@@ -19,7 +19,6 @@ import 'weather.dart';
 
 const repoUrl = 'https://github.com/KungFuBrot/ActivityFinder';
 const appSite = 'https://kungfubrot.github.io/ActivityFinder/';
-const streamingSite = 'https://kungfubrot.github.io/Streaming/';
 
 /// Another address for trying things out: `--dart-define=DATA_URL=http://localhost:5219/data`
 const dataUrl = String.fromEnvironment('DATA_URL', defaultValue: 'https://kungfubrot.github.io/ActivityFinder/data');
@@ -297,7 +296,7 @@ class AppData extends ChangeNotifier {
   static String _weatherName(Spot s) => 'weather_${s.lat.toStringAsFixed(1)}_${s.lon.toStringAsFixed(1)}';
 
   Future<bool> loadIndex() => _load('index', Uri.parse('$dataUrl/index.json'), _eventsFresh, Index.fromJson);
-  Future<bool> loadStreaming() => _load('streaming', Uri.parse('${streamingSite}data.json'), _eventsFresh, Streaming.fromJson);
+  Future<bool> loadStreaming() => _load('streaming', Uri.parse('$dataUrl/streaming.json'), _eventsFresh, Streaming.fromJson);
 
   // ---------------------------------------------------------------- camping
 

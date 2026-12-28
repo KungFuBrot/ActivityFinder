@@ -13,7 +13,7 @@ What is on near me today? For evenings, weekends, families and holidays. Website
 | Discover | Events by period and kind, sport included, and places to go |
 | Family | Events for children, trips (also for rainy days), films for the sofa |
 | Ideas | Suggestions that suit today's weather, each with the nearest place for it |
-| Streaming | The charts of the Streaming site |
+| Streaming | The most popular films and series of each service in Germany, the best rated of them, cosy mysteries, and titles for children from about 4 |
 | Camping | Camp sites and motorhome pitches in 46 European countries, by place, region or name |
 
 Lists can be shown on a map. What was loaded once also works offline on the phone.
@@ -32,6 +32,10 @@ Lists can be shown on a map. What was loaded once also works offline on the phon
 - Camping leaves out Russia, Belarus, Ukraine and Turkey.
 - Of kulturdaten.berlin only facts are shown, not the descriptions, because it names no licence.
 - Ticketmaster is not used, its terms do not allow keeping the data.
+
+- Streaming stood on a site of its own until December 2026. Its lists and the daily update moved here.
+- Cosy mysteries and titles for children are hand-picked lists. Films for children have no age rating above 0. Some preschool series are shown although TMDB rates them higher.
+- No date on which a title leaves a service: no open source has it.
 
 ## Known gap
 

@@ -7,7 +7,7 @@ import 'texts.dart';
 import 'ui.dart';
 
 /// Must match `version` in pubspec.yaml; a test checks that.
-const appVersion = '1.1.1';
+const appVersion = '1.2.0';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key, required this.services});
@@ -71,7 +71,7 @@ class _SettingsPageState extends State<SettingsPage> {
           ],
           LinkButton(t('OpenStreetMap (ODbL): Aktivitäten, Camping, Karte, Postleitzahlen', 'OpenStreetMap (ODbL): activities, camping, map, postal codes'), 'https://www.openstreetmap.org/copyright'),
           LinkButton(t('Deutscher Wetterdienst über Bright Sky', 'German weather service via Bright Sky'), 'https://brightsky.dev/'),
-          LinkButton(t('Streaming-Charts: TMDB und JustWatch', 'Streaming charts: TMDB and JustWatch'), streamingSite),
+          LinkButton(t('Streaming-Charts: TMDB und JustWatch', 'Streaming charts: TMDB and JustWatch'), 'https://www.themoviedb.org/'),
           LinkButton(t('Orte: GeoNames (CC BY 4.0)', 'Towns: GeoNames (CC BY 4.0)'), 'https://www.geonames.org/'),
           const SizedBox(height: 8),
           Text(

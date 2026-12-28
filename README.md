@@ -8,7 +8,7 @@
 
 ## Install
 
-1. On the phone, download [ActivityFinder-1.1.1.apk](https://github.com/KungFuBrot/ActivityFinder/releases/download/v1.1.1/ActivityFinder-1.1.1.apk) (Android 8 or newer).
+1. On the phone, download [ActivityFinder-1.2.0.apk](https://github.com/KungFuBrot/ActivityFinder/releases/download/v1.2.0/ActivityFinder-1.2.0.apk) (Android 8 or newer).
 2. Open the file. Android asks once whether your browser may install apps: allow it.
 3. If Play Protect warns about an unknown developer, choose **More details → Install anyway**. The app is not in the Play Store, so Google does not know it.
 
@@ -19,7 +19,7 @@
 - **Discover:** events by period and kind, sport included, and 29,000 places to go, from climbing halls to castles
 - **Family:** events for children, trips (also for rainy days) and films for the sofa
 - **Ideas:** suggestions that suit today's weather, each with the nearest place for it
-- **Streaming:** the charts of [Was läuft gerade?](https://kungfubrot.github.io/Streaming/)
+- **Streaming:** popular films and series per service in Germany, new every morning, with cosy mysteries and titles for children from about 4
 - **Camping:** 53,000 camp sites and motorhome pitches in 46 European countries, around any town, island, lake or region, or by name
 
 Lists can be shown on a map. On the phone, what was loaded once also works offline.

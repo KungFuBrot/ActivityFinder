@@ -7,6 +7,7 @@
 | `scripts/update.py` | runs all sources side by side, writes `public/data` |
 | `scripts/events.py` | one reader per event source, categories, family filter |
 | `scripts/places.py` | places and camp sites from OpenStreetMap |
+| `scripts/streaming.py` | films and series from TMDB; services and hand-picked lists are in `data/streaming.json` |
 | `scripts/venues_index.py` | by hand each summer: home grounds of the league teams, `data/venues.json` |
 | `scripts/europe_index.py` | by hand about once a year: towns, islands, lakes and regions of Europe with German names, `app/assets/europe.json` |
 | `scripts/places_index.py` | by hand about once a year: German towns for the search, `app/assets/places.json`, and positions of postal codes, `data/postcodes.json`. GeoNames mixes places with companies that have their own code; the postal code areas of OpenStreetMap tell them apart, and the script stops if one of these codes has no town |
@@ -24,9 +25,20 @@ Collected data is never committed, it would make the repository grow by megabyte
 
 The short field names are explained at the top of `scripts/events.py` and `scripts/places.py`. Events cover the next 60 days. Kinds must be the same in the scripts and in `app/lib/kinds.dart`; a test checks that. The app ignores kinds of places it does not know, so new ones can be added without breaking installed versions.
 
+## Streaming
+
+`streaming.json` has the most popular titles per service and the lists across all of them. TMDB needs a token: a "Read Access Token" for non-commercial use from [TMDB](https://www.themoviedb.org/settings/api), stored as the repository secret `TMDB_TOKEN`. Without it the run leaves streaming out and reports an error. The logo of TMDB and its sentence have to stay on the page, and JustWatch has to be named.
+
+In `data/streaming.json`:
+
+- `services`: `match` holds the names TMDB uses. Upper and lower case, spaces and `+` or "Plus" do not matter.
+- `"kind": "top"`: the best rated among the `pool` pages of the most popular titles, with at least `minVotes` votes.
+- Hand-picked lists: `titles` as "Title (year)", best with the original title. Long German titles sometimes fail in TMDB's search, shorter ones work. Only what runs right now is shown. `strictYear` refuses hits that are more than a year off, `maxFsk` leaves out titles with a higher German age rating, `fskExceptions` are shown all the same, because TMDB lists many preschool series too high.
+- The app has icons for the lists `top`, `cosy` and `kinder`.
+
 ## When a source fails
 
-Each source is stored on its own in `build/` (kept between runs in the Actions cache). If one fails, or returns far fewer entries than usual (`SMALLEST` in `update.py`), its last good state is used for up to 14 days, and the run is reported as failed. If the tests fail, nothing is published and the site keeps the old data.
+Each source is stored on its own in `build/` (kept between runs in the Actions cache). A single streaming service or list that fails keeps its part of the last state. If one fails, or returns far fewer entries than usual (`SMALLEST` in `update.py`), its last good state is used for up to 14 days, and the run is reported as failed. If the tests fail, nothing is published and the site keeps the old data.
 
 OpenStreetMap is only asked once a week. Camp sites are requested for several countries at a time (`CAMPING_TOGETHER`), because many small requests get slowed down; each answer says how many entries to expect, and an incomplete one is refused. Each country keeps its own last good state. The public Overpass server is meant for light use, which is also why the app never asks it directly.
 

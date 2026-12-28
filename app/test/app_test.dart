@@ -62,11 +62,11 @@ final answers = <String, String>{
       ['Camping Lido', 0, 45.6123, 10.7123, 'Bardolino', 'IT', 'tesb', 0, 4, 0],
     ],
   }),
-  'data.json': body({
-    'generated': '2026-12-26T05:00:00Z',
+  '/data/streaming.json': body({
+    'generated': '2026-12-26',
     'collections': [
-      {'id': 'top', 'name': 'Aktuell top', 'icon': '⭐', 'movies': ['m1'], 'series': ['t1'], 'available': {'m1': ['netflix']}},
-      {'id': 'kinder', 'name': 'Kinder ab 4', 'icon': '🧸', 'description': 'Handverlesen', 'movies': ['m2'], 'series': <String>[]},
+      {'id': 'top', 'name': 'Aktuell top', 'movies': ['m1'], 'series': ['t1'], 'available': {'m1': ['netflix']}},
+      {'id': 'kinder', 'name': 'Kinder ab 4', 'description': 'Handverlesen', 'movies': ['m2'], 'series': <String>[]},
     ],
     'services': [{'id': 'netflix', 'name': 'Netflix', 'logo': null, 'movies': ['m1', 'fehlt'], 'series': ['t1']}],
     'titles': {

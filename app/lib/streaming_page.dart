@@ -5,10 +5,10 @@ import 'data.dart';
 import 'texts.dart';
 import 'ui.dart';
 
-/// The list for children on the streaming website.
+/// The list for children, see data/streaming.json.
 const kidsChart = 'kinder';
 
-/// The streaming website as a page of the app: the most popular films and series of each service.
+/// The most popular films and series of each service, and lists across all of them.
 class StreamingPage extends StatefulWidget {
   const StreamingPage({super.key, required this.services});
 
@@ -48,7 +48,6 @@ class StreamingPageState extends State<StreamingPage> with AutomaticKeepAliveCli
 
   void show(String chart) => setState(() => _chart = chart);
 
-  /// The website has emojis there; these look the same on every device.
   static const _icons = {'top': Icons.star, 'cosy': Icons.search, kidsChart: Icons.toys};
 
   @override
@@ -130,7 +129,8 @@ class StreamingPageState extends State<StreamingPage> with AutomaticKeepAliveCli
                         '${t('Stand', 'As of')}: ${t.longDate(streaming.date)}. ${t('Verfügbarkeit', 'Availability')}: JustWatch.\nThis product uses the TMDB API but is not endorsed or certified by TMDB.',
                         style: mutedText.copyWith(fontSize: 12.5),
                       ),
-                      LinkButton(t('Als Website öffnen', 'Open as a website'), streamingSite),
+                      const LinkButton('TMDB', 'https://www.themoviedb.org/'),
+                      const LinkButton('JustWatch', 'https://www.justwatch.com/de'),
                     ],
                   ),
                 ),

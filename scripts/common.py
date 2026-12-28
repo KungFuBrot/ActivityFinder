@@ -31,7 +31,7 @@ USER_AGENT = "ActivityFinder/1.0"
 raw_folder = None
 
 
-def fetch(url, form=None, timeout=100, tries=3, accept="*/*"):
+def fetch(url, form=None, timeout=100, tries=3, accept="*/*", headers=None):
     """Body of an answer. Tries again after server errors, not after a plain "no"."""
     kept = None
     if raw_folder:
@@ -41,7 +41,7 @@ def fetch(url, form=None, timeout=100, tries=3, accept="*/*"):
     body = urllib.parse.urlencode(form).encode() if form else None
     for attempt in range(tries):
         try:
-            request = urllib.request.Request(url, body, {"User-Agent": USER_AGENT, "Accept": accept})
+            request = urllib.request.Request(url, body, {"User-Agent": USER_AGENT, "Accept": accept, **(headers or {})})
             with urllib.request.urlopen(request, timeout=timeout) as answer:
                 data = answer.read()
             if kept:

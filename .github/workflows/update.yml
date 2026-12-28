@@ -44,6 +44,8 @@ jobs:
 
       - name: Collect
         id: data
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
         run: python scripts/update.py
         continue-on-error: true
 
